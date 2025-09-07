@@ -22,10 +22,10 @@ packages_to_install <- c("tidyverse", "foreign", "readstata13",
 
   # This line is defining the working directory. Don't forget to update your working 
   # directory when using this code
-  setwd("~/Library/Mobile Documents/com~apple~CloudDocs/Documents/02 Teaching/BC MESA Statistics/2024_02-Spr_MESA_IntermediateStats/03_RLabs")
+  setwd("UPDATE YOUR WORKING DIRECTORY")
   
   # Here you are loading the data into the object called MCAS 
-  MCAS <- as_tibble(read.dta13("~/Library/Mobile Documents/com~apple~CloudDocs/Documents/02 Teaching/BC MESA Statistics/Stata Datasets/MCAS.dta"))
+  MCAS <- as_tibble(read.dta13("MCAS.dta"))
   
 
   
