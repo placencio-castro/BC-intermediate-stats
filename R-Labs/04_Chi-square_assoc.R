@@ -22,16 +22,18 @@ packages_to_install <- c("tidyverse", "foreign", "readstata13",
 
 # This line is defining the working directory. Don't forget to update your working 
 # directory when using this code
-  setwd("~/Library/Mobile Documents/com~apple~CloudDocs/Documents/02 Teaching/BC MESA Statistics/2024_02-Spr_MESA_IntermediateStats/03_RLabs")
+  setwd("SET THE DIRECTORY TO YOUR  THE FOLDER WHERE THE MCAS.dta file is")
   
 # Here you are loading the data into the object called MCAS 
-  MCAS <- as_tibble(read.dta13("~/Library/Mobile Documents/com~apple~CloudDocs/Documents/02 Teaching/BC MESA Statistics/Stata Datasets/MCAS.dta"))
+  MCAS <- as_tibble(read.dta13("MCAS.dta"))
   
 
-Table=table(MCAS$gender, MCAS$classint)
-Table
+  
+  # Create a cross tab for the variables of interest
+  table=table(MCAS$gender, MCAS$classint)
+  table
 
-  chi_1 <- chisq.test(Table)
+  chi_1 <- chisq.test(table)
   
   chi_1$expected
 
@@ -45,16 +47,19 @@ Table
                       labels = c("<=219", "220-239", "240-280")) 
 
 
-  Table2 <- table(MCAS$gender, MCAS$combint)
-  Table2
+  table2 <- table(MCAS$gender, MCAS$combint)
+  table2
 
-table_chi1 <- tableby(gender ~ combint , data = MCAS, test = T, numeric.test="fe", total=TRUE) 
-summary(table_chi1, title = "ELA achievement levels by gender", text = T)
+  # Create a table displaying group poportions and the chi-square p-value
+  table_chi1 <- tableby(gender ~ combint , data = MCAS, test = T, numeric.test="fe", total=TRUE) 
+  summary(table_chi1, title = "ELA achievement levels by gender", text = T)
 
-  chi_2 <- chisq.test(Table2)
+  # Run only the chi-square test
+  chi_2 <- chisq.test(table2)
   chi_2
   
-
+  
+  # From the chi_2 object, retrieve observed and expected for all the groups.
   male_obs <- chi_2$observed[1,]
   male_exp <- chi_2$expected[1,]
   male_stdres <- chi_2$stdres[1,]
@@ -63,8 +68,8 @@ summary(table_chi1, title = "ELA achievement levels by gender", text = T)
   femmale_stdres <- chi_2$stdres[2,]
   
   
-  chi_2tab <- data.frame(#cat=c("<=219","220-239", "240-280"),
-                         male_obs=male_obs,
+  # Create a table with expected frequencies
+  chi_2tab <- data.frame(male_obs=male_obs,
                          male_exp=male_exp,
                          male_stdres=male_stdres,
                          female_obs=female_obs,
@@ -77,4 +82,4 @@ summary(table_chi1, title = "ELA achievement levels by gender", text = T)
                              "Female Obs.", "Female Exp.", "Female Std. Res."),
                digits = 3)
   
-  ?kable
+  
